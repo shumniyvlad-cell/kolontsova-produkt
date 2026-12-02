@@ -173,7 +173,7 @@ html.clean .draft{display:none}
   .panel,.how__grid,.calc__grid,.who__grid{grid-template-columns:1fr;gap:28px}
   .cases__grid{grid-template-columns:1fr}
   .receipt--calc{position:static;justify-self:center;transform:none}
-  .route__grid{grid-template-columns:1fr;gap:34px;margin-top:0}
+  .route__grid{grid-template-columns:1fr;gap:34px;margin-top:36px}
   .route__line{display:none}
   .stop::before{display:none}
   .stop{padding-top:0;border-top:2px solid var(--ink);padding-top:18px}
