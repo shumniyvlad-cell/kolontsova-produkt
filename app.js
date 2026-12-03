@@ -11,23 +11,24 @@
 
   // названия
   const NAMES = {
-    findir: {
-      title: 'Финдиректор на два часа',
-      lead: 'Два часа с финансовым директором, который смотрит и в цифры, и в голову собственника. Разберём, где у бизнеса деньги и что с ними сделать до 31 декабря, чтобы спокойно уйти на праздники.'
+    razbor: {
+      title: 'Финансовый бизнес-разбор',
+      lead: 'За 90 минут разберём цифры вашего бизнеса и решения за ними. Станет понятно, что проверить первым, где вероятнее всего уходят деньги и что сделать до 31 декабря.'
     },
     novost: {
       title: 'Хорошая и плохая новость',
-      lead: 'Два часа с финансовым директором. Смотрю в цифры бизнеса и слушаю, как ты о них говоришь, а в конце честно называю две новости: что работает и что придётся менять. И план до 31 декабря.'
+      lead: '90 минут с финансовым директором. Смотрю в цифры бизнеса и слушаю, как вы о них говорите, а в конце честно называю две новости: что работает и что придётся менять. И план до 31 декабря.'
     },
     plus: {
       title: 'Год в плюс',
-      lead: 'Два часа с финансовым директором, чтобы закрыть год в плюс. Разберём цифры бизнеса и решения за ними и составим план: что сделать до 31 декабря, чтобы в январь зайти спокойно.'
+      lead: '90 минут с финансовым директором, чтобы закрыть год в плюс. Разберём цифры бизнеса и решения за ними и составим план: что сделать до 31 декабря, чтобы в январь зайти спокойно.'
     }
   };
   const nbsp = (s) => s.replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|для|без|что|как|под|над|при|про|это)\s/g, '$1$2 ').replace(/\s(\d+)/g, ' $1').replace(/(\d+)\s/g, '$1 ');
   const seg = document.querySelectorAll('.seg [data-v]');
   function setName(v) {
-    const n = NAMES[v] || NAMES.findir;
+    if (!NAMES[v]) v = 'razbor';
+    const n = NAMES[v];
     document.querySelectorAll('[data-name]').forEach((el) => (el.textContent = n.title));
     document.querySelectorAll('[data-name-caps]').forEach((el) => (el.textContent = n.title.toUpperCase()));
     document.querySelectorAll('[data-lead]').forEach((el) => (el.textContent = nbsp(n.lead)));
@@ -42,7 +43,7 @@
     const next = arr[(i + (e.key === 'ArrowRight' ? 1 : arr.length - 1)) % arr.length];
     next.focus(); setName(next.dataset.v);
   });
-  setName(qs.get('v') || localStorage.getItem('kk-name') || 'findir');
+  setName(qs.get('v') || localStorage.getItem('kk-name') || 'razbor');
 
   // дата, часы, дни до 31 декабря
   const pad = (n) => String(n).padStart(2, '0');
